@@ -1,0 +1,33 @@
+# Generated single-file editions
+/CUTLINE*.html
+/dist/
+/build/
+node_modules/
+
+# Fonts
+/src/fonts/
+*.ttf
+*.otf
+*.woff
+*.woff2
+
+# Local work, media and archives
+*.cutline
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.mp4
+*.mov
+*.aep
+*.prproj
+*.blend
+*.zip
+!/examples/coast.cutline
+!/examples/coast.mp4
+/工程文件/
+/版本存档/
+.env
+.env.*
+.DS_Store
+Thumbs.db
