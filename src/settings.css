@@ -1,0 +1,57 @@
+/* The format and time controls share the existing project dialog. */
+#dlg:has(#projectSettingsForm){width:min(524px,94vw);padding:24px 26px;border-radius:10px}
+#dlg:has(#projectSettingsForm)>.row:first-child{margin:0 0 21px}
+#dlg:has(#projectSettingsForm) h2{font-size:21px;line-height:1.25;display:flex;align-items:center;gap:9px;font-weight:850;margin:0}
+#dlg:has(#projectSettingsForm) h2:before{content:'';height:20px;width:5px;background:var(--y)}
+#projectSettingsForm{display:grid;gap:19px;min-width:0}
+#projectSettingsForm label{font-size:13px;font-weight:650;color:#354857;min-width:0}
+.psIdentity,.psTimes{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.psIdentity{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-bottom:1px solid #e5e9ed;padding-bottom:21px}
+.psIdentity label,.psTimes label:not(.psField){display:grid;gap:8px}
+.psIdentity input,#projectSettingsForm .psField{box-sizing:border-box;width:100%;border:1px solid #d6dde3;background:#f7f9fa;border-radius:5px;height:41px;padding:0 12px;color:#1b2a36;font-size:15px;font-weight:500}
+.psIdentity input::placeholder{font-size:13px;color:#86929a}
+.psRow{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+#psAspect{color:#536978;font:600 13px var(--mono);min-height:15px;letter-spacing:.1px}
+.psSize{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr);align-items:center;gap:7px}
+#swapSize{padding:0;height:34px;color:#3d5669}
+#swapSize:hover{background:#e4ecf0}
+#swapSize:active{background:var(--y)}
+#projectSettingsForm .psField{display:flex;align-items:center;gap:10px;min-width:0;cursor:text}
+.psField span{font-size:12px;font-weight:500;color:#627685;flex:none;white-space:nowrap}
+.psField input{flex:1;min-width:0;width:0;height:100%;padding:0;border:none;background:none;font:700 17px var(--mono);font-variant-numeric:tabular-nums;color:#192d3b;outline:none;box-shadow:none}
+.psField input:focus{border:0;outline:0;background:transparent}
+#projectSettingsForm .psField:focus-within,#projectSettingsForm .psIdentity input:focus{background:white;border-color:#536f83;box-shadow:0 0 0 2px #536f831b}
+#projectSettingsForm .psField:has([aria-invalid="true"]){border-color:#b75238;background:#fff8f5}
+#psFeedback{display:flex;align-items:center;gap:10px;margin-top:-1px;padding:11px 13px;min-height:42px;border-radius:5px;background:#f1f5f7;color:#4d6170;line-height:1.55;font-size:13px}
+#psTotal{font-variant-numeric:tabular-nums;font-weight:700;padding-right:10px;border-right:1px solid #c6d1d8;white-space:nowrap;color:#324c60}
+#psFeedback.invalid{background:#fff2ed;color:#a13d24}
+#psTotal:empty{display:none}
+#dlg:has(#projectSettingsForm)>.row:last-child{margin-top:21px;gap:10px}
+#dlg:has(#projectSettingsForm)>.row:last-child button{min-width:88px;height:36px}
+#fps{white-space:nowrap;gap:0;color:#394f60}
+#fps span{font-weight:500;color:#526473}
+#fps span:after{content:'·';margin-inline:8px;color:#8797a3}
+.tallCanvas .slThumb img,.tallCanvas .sceneImg img,.tallCanvas .clip img{object-fit:contain}
+.tallCanvas .slThumb,.tallCanvas .sceneImg,.tallCanvas .imageClip .plate{background:#394953}
+.sceneImg img{position:absolute;inset:0}
+.tallCanvas .wall{grid-template-columns:repeat(auto-fill,minmax(212px,1fr))}
+.wall article .sceneImg{aspect-ratio:clamp(.55,var(--project-aspect,1.77777778),2.6)}
+.wall article .sceneImg img{object-fit:contain}
+@media(max-width:1160px){#fps span{display:none}}
+@media(max-height:600px){
+ #dlg:has(#projectSettingsForm){padding:14px 22px}
+ #projectSettingsForm{gap:12px}
+ #dlg:has(#projectSettingsForm)>.row:first-child{margin-bottom:10px}
+ #dlg:has(#projectSettingsForm)>.row:last-child{margin-top:11px}
+ .psIdentity{padding-bottom:13px}
+}
+
+.psRow{justify-content:flex-start;gap:9px;min-height:26px;margin-bottom:6px}
+.psTimes>div{min-width:0}
+.psPreset{position:relative;display:inline-flex}
+.psPreset select{appearance:none;font-size:12px;color:#364d5f;cursor:pointer;background:#eef2f5;font-weight:650;outline-offset:2px;padding:2px 21px 2px 9px;border:1px solid transparent;border-radius:4px;height:26px;width:84px;line-height:18px}
+.psPreset option,.psPreset optgroup{background:white;font-size:14px;color:#263b49}
+.psPreset select:hover,.psPreset select:focus{background:#fff6bd;border-color:#ede09b;box-shadow:none}
+.psPreset svg{width:14px;height:14px;position:absolute;right:6px;top:6px;pointer-events:none;color:var(--slate)}
+#projectSettingsForm .psTimes .psField{display:flex}
+#dlg:has(#projectSettingsForm){max-height:94dvh;overflow-y:auto}

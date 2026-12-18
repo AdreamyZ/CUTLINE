@@ -1,0 +1,126 @@
+/* A single row of four reorderable panels, with the timeline below. */
+#layoutBtn{height:32px;margin-left:18px;padding:0 10px;border:1px solid #dbe1e5;border-radius:5px;font-size:13px;font-weight:650;color:#394d5a;gap:6px;white-space:nowrap}
+#layoutBtn>svg{width:16px}
+#layoutBtn[aria-expanded=true],#layoutBtn:hover{background:#eef3f5;border-color:#b8c5cd}
+.noProject #layoutBtn{display:none}
+#upper{--dockH:clamp(42px,5.4vh,54px);position:relative;display:flex;align-items:stretch;min-height:0;min-width:0;background:#f5f7f8}
+#upper>[data-pane]{flex:none;min-height:0;min-width:0;position:relative;background:white;overflow:hidden;border:0;border-left:1px solid #d8dfe3}
+#upper>.paneFirst[data-pane]{border-left:0}
+#upper #screenPanel{display:grid;grid-template-rows:var(--dockH) minmax(0,1fr) var(--bar);container-type:inline-size}
+#screenPanel #stage{grid-row:2}
+#upper #screenPanel:fullscreen{width:100vw!important;height:100dvh;grid-template-rows:0 minmax(0,1fr) 54px;border:none;background:black}
+#screenPanel:fullscreen #previewNav{display:none}
+#screenPanel #transport{grid-row:3}
+#desk.standaloneTransport{grid-template-rows:minmax(0,1fr) clamp(43px,5.6vh,58px) var(--th)}
+#desk>#transport{background:#fff;box-shadow:0 -1px 4px #182e4010;z-index:2}
+#dockBlank{display:flex;width:100%;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:10px;padding:12px;color:#657884}
+#dockBlank b{font-size:14px;margin-right:6px}
+#dockBlank button{font-size:13px;height:34px;color:#304657;border-radius:5px;border:1px solid #dce4e8;background:white}
+#dockBlank button:hover{border-color:#a6b4bf}
+#upper .dockBar{display:flex;align-items:center;flex:none;cursor:grab;touch-action:none;gap:4px;height:var(--dockH);background:#fff;border-bottom:1px solid var(--line);padding:0 clamp(8px,.86vw,16px) 0 clamp(7px,.71vw,14px)}
+.dockGrip{color:#95a3ad;width:14px;display:inline-flex;align-items:center;justify-content:center;margin-right:2px}
+#upper .dockGrip svg{width:16px;height:18px;stroke-width:2.6}
+#upper .dockBar:hover .dockGrip{color:#435966}
+#upper[data-count="1"] .dockBar{cursor:default}
+#upper[data-count="1"] .dockGrip{display:none}
+#previewNav b,#upper .dockBar>h3,#upper #scriptNav b{font-size:16px;white-space:nowrap;font-weight:850;height:100%;display:flex;align-items:center;position:relative}
+#previewNav b:after{content:'';position:absolute;bottom:0;left:1px;right:1px;height:4px;background:var(--y);transform:skew(-18deg)}
+#upper .dockBar .icon{width:26px;height:27px;flex:none;color:#4c6374}
+#upper .dockBar .dockHide{color:#70818e}
+#upper .dockBar .icon svg{width:16px;height:16px}
+#upper .dockBar .icon:hover{color:#182e40;background:#edf1f5}
+#upper #panelNav .tab{margin:0 9px 0 0;font-size:15px;font-weight:700;white-space:nowrap}
+#upper #panelNav .tab.active{font-weight:850}
+#upper #artNav .artShot{margin-left:6px}
+#upper #artNav .artColor{margin-right:5px}
+#upper #scriptCount{margin-left:4px}
+#upper .dockSplit{width:12px;top:0;bottom:0;cursor:col-resize;transform:translateX(-50%);right:auto}
+#upper .dockSplit:before{width:2px;top:0;bottom:0}
+#upper .dockSplit:after{width:4px;height:40px;background:#c0cbd2}
+#upper .dockSplit:is(:hover,.moving,:focus-visible):after{background:var(--slate)}
+#upper .liftPane{opacity:.56}
+#dockTarget,#dockGhost{position:fixed;pointer-events:none;z-index:68}
+#dockTarget{background:var(--y);box-shadow:0 0 0 1px #b29a0066;border-radius:4px}
+#dockTarget.swap{background:#ffdf0019;border:2px solid #e1c200;box-shadow:inset 0 0 0 1px #fff9}
+#dockGhost{background:#2e4150;color:#fff;font:600 13px HOS,"Microsoft YaHei",sans-serif;padding:9px 13px;box-shadow:0 5px 18px #10223330;border-radius:4px;border-left:4px solid var(--y)}
+body.movingPane,body.movingPane *{cursor:grabbing!important;user-select:none!important}
+#pop:has(#dockMenu){min-width:284px;padding:10px;max-height:calc(100dvh - 95px);overflow:auto;border-radius:8px}
+#dockMenu{width:268px}
+.dockQuick,.dockRow{display:flex;align-items:center;gap:4px}
+.dockQuick{gap:7px;margin:1px 1px 10px}
+.dockQuick button{font-size:13px;flex:1;background:#f0f4f7;color:#263d4c;height:37px;font-weight:680;gap:7px}
+.dockQuick button:hover{background:#fff3a5}
+#dockMenu svg{width:16px;height:16px}
+.dockRow .icon{width:27px;height:27px;color:#516979}
+.dockCheck,.dockAll{height:36px;justify-content:flex-start;flex:1;gap:10px;font-size:13px;font-weight:600;padding:0 9px;color:#213345}
+.dockCheck[aria-pressed=false]{color:#7c8992;font-weight:500}
+.dockCheck svg{color:#445c6e}
+.dockCheck[aria-pressed=false] svg{color:#82929e}
+.dockAll{width:100%;font-weight:500;color:#405865}
+#showNotes{font-size:12px;height:27px;padding:0 9px;gap:6px;border-radius:5px;white-space:nowrap;background:#f0f4f6;color:#526876;font-weight:550;margin-right:5px}
+#showNotes svg{width:15px;height:15px}
+#showNotes[aria-pressed=true]{background:#fff6bb;color:#473e13;font-weight:650}
+#showNotes:hover{background:#f8e986;color:#20272b}
+/* Frame-relative line length. The badge is never repeated on a wrapped line. */
+#film{container-type:inline-size}
+ #film #monitor{position:absolute;max-height:calc(100% - 12px);overflow:hidden;display:flex;align-items:flex-start;gap:2px;top:clamp(6px,1.95cqw,28px);left:clamp(6px,2cqw,28px);pointer-events:none;max-width:68%;color:white;letter-spacing:0;--note-size:clamp(12px,2.4cqw,30px);font:700 var(--note-size)/1.48 HOS,"Microsoft YaHei",sans-serif;text-shadow:0 1px 2px #00162838}
+#film #shotBug{flex:none;padding:.25em .54em .25em .51em;border-left:clamp(3px,.22em,6px) solid var(--y);background:#1c2b38ed;color:#fff;letter-spacing:.01em;font:bold 1em/1.48 var(--mono);white-space:nowrap;border-radius:2px 0 0 2px}
+#shotCaption{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--note-lines,unset);min-width:0;max-width:32em;line-height:1.48;padding:.25em .62em;overflow:hidden;overflow-wrap:anywhere;word-break:normal;line-break:strict;white-space:pre-wrap;text-wrap:pretty;background:#1d2b36da;border-radius:0 2px 2px 0}
+@container(max-width:335px){
+ #upper #panelNav{gap:1px;padding-inline:7px}
+ #upper #panelNav .tab{font-size:14px;margin-right:9px}
+ #upper #panelNav .icon{width:22px}
+ #upper #scriptNav{gap:1px;padding:0 6px}
+ #upper #scriptNav .icon{width:23px}
+ #upper #scriptCount{font-size:11px;margin-left:3px}
+ #upper #artNav{padding-inline:8px}
+ #upper .dockGrip{margin-right:1px}
+}
+@container(max-width:220px){#upper #scriptCount{display:none}}
+@container(max-width:255px){
+
+ #upper #panelNav .tab{font-size:13px;margin-right:6px}
+ #upper #panelNav{padding:0 5px}
+ #upper #panelNav .icon{width:20px}
+ #upper #artNav .artShot{display:none}
+ #artPanel #artTools button{gap:2px;padding:0 2px;font-size:12px}
+ #artPanel #artTools button svg{width:13px}
+ #props #shotDescription .flexFields{gap:4px}
+ #props #shotDescription .flexFields label{gap:3px}
+ #props #shotDescription .flexFields select{font-size:12px;min-width:46px;padding-inline:2px}
+}
+@container(max-width:475px){
+ #transport{grid-template-columns:auto auto 1fr;gap:5px;padding-inline:6px}
+ #transport .tc{gap:2px;display:flex;flex-direction:column;align-items:flex-start;font-size:12px}
+ #transport .tc b{font-size:15px}
+ #transport .tc #total,#transport .tc #durationInput{font-size:12px;height:19px;line-height:17px;padding-inline:1px}
+ #transport .playgroup,#transport .aux{gap:1px}
+ #transport button.icon{width:26px}
+ #transport #play{width:33px;height:33px}
+}
+@container(max-width:340px){
+ #transport{padding-inline:5px;gap:3px}
+ #transport .tc b{font-size:13px}
+ #transport button.icon{width:23px}
+ #transport #play{width:29px;height:29px}
+ #transport .icon svg{width:15px;height:15px}
+ #transport .playgroup,#transport .aux{gap:0}
+ #transport #loop{display:none}
+}
+@media(max-width:1180px){
+ #layoutBtn{margin-left:6px;padding-inline:7px;gap:4px}
+ header .vr{margin-inline:3px}
+ #files,#quickSave{margin-left:2px}
+ #exportBtn{margin-left:4px}
+}
+@media(max-width:980px){
+ #layoutBtn{margin-left:2px}
+ #layoutBtn>svg{display:none}
+ header{gap:3px;padding-inline:11px}
+}
+@media(max-height:720px){
+ #upper{--dockH:38px}
+ #upper #screenPanel{--bar:46px}
+ #upper .dockSplit:after{height:32px}
+ #upper #screenPanel:not(:fullscreen) #stage .film{width:min(calc(100cqw - 22px),calc((100cqh - 16px) * var(--project-aspect,1.77777778)))}
+}

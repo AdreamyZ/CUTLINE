@@ -1,0 +1,113 @@
+/* Document strip. Let the active tab meet the white workbench below it. */
+:root{--docs:40px;--hd:clamp(49px,6.3vh,61px)}
+#desk,#board,#projectHome{height:calc(100dvh - var(--docs) - var(--hd))}
+#projectBar{display:flex;align-items:center;height:var(--docs);padding:0 var(--gap);gap:4px;background:#e8edf1;color:#425260;box-shadow:inset 0 -1px #d9e0e5}
+#projectBar>button{height:28px;font-size:13px;font-weight:600;gap:6px;padding:0 9px;white-space:nowrap}
+#projectBar>button:hover,.docClose:hover{background:#d7dfe6;color:#20303d}
+#projectBar>button svg{width:16px;height:16px}
+#projectBar>button:last-child{padding-right:5px}
+#projectBar>.icon{width:28px;padding:0;border-radius:6px}
+#projectBar>.vr{height:15px;margin:0 1px;background:#c9d1d7}
+#projectBar #addProject{margin-left:2px}
+#projectBar #addProject svg{width:19px;height:19px;stroke-width:2.2}
+#projectTabs{height:100%;min-width:0;display:flex;align-items:flex-end;overflow:auto hidden;scrollbar-width:none;overscroll-behavior:contain;gap:2px}
+#projectTabs::-webkit-scrollbar{display:none}
+.projectItem{width:clamp(178px,14vw,246px);min-width:158px;position:relative;display:flex;align-items:center;gap:2px;padding:0 7px 0 11px;height:calc(100% - 5px);border-radius:9px 9px 0 0;flex:0 1 auto}
+.projectItem:not(.isCurrent):not(:hover):not(:has(+.isCurrent)):not(:last-child):after{content:'';position:absolute;right:-1px;width:1px;height:17px;background:#bfcbd4}
+.projectItem:hover{background:#f3f6f8}
+.projectItem.isCurrent{background:white;color:#16242e;box-shadow:0 0 0 1px #d5dfe6}
+.projectItem.draggingTab{opacity:.55}
+.projectItem.insertLeft{box-shadow:inset 3px 0 var(--slate)}
+.projectItem.insertRight{box-shadow:inset -3px 0 var(--slate)}
+.docSwitch,.docClose{padding:0;border-radius:5px}
+.docSwitch{min-width:0;flex:1;justify-content:flex-start;font-size:13px;height:100%;gap:8px}
+.docSwitch:active,.docSwitch:hover{background:none}
+.docSwitch:focus-visible,.docClose:focus-visible{outline-offset:-2px}
+.docTitle{display:flex;align-items:center;white-space:pre;min-width:0;overflow:hidden}
+.docTitle span:first-child{overflow:hidden;text-overflow:ellipsis}
+.docTitle span:last-child{flex:none}
+.docSymbol{display:grid;place-items:center;border-radius:4px;width:21px;height:21px;color:#586b79;flex:none}
+.docSymbol svg{width:16px;height:16px}
+.isCurrent .docSwitch{font-weight:700}
+.isCurrent .docSymbol{background:var(--y);color:#27343d}
+.isCurrent .docSymbol svg{width:15px;height:15px;stroke-width:2.25}
+.docClose{width:22px;height:22px;color:#516270}
+.docClose svg{width:14px;height:14px}
+.docDot{display:none;width:6px;height:6px;border-radius:50%;background:#5d7181;flex:none}
+.unsynced .docDot,.atRisk .docDot{display:block}
+.atRisk .docDot{background:#be551c}
+#quickSave{margin-left:8px;white-space:nowrap}
+#files{margin-left:3px;padding-inline:12px}
+#exportBtn{margin-left:4px}
+#saved{white-space:nowrap;font-size:12px;color:#617180}
+#projectHome{background:#f4f6f7;overflow:auto;padding:clamp(26px,6vh,70px) var(--gap)}
+#projectHome>section{max-width:900px;margin:0 auto}
+#projectHome h1{font-size:29px;font-weight:850;border-left:6px solid var(--y);padding-left:13px;line-height:1.1}
+#projectHome .recentList{background:white;border-radius:8px;border:1px solid var(--line);max-height:none;padding-inline:12px}
+#projectHome .recentSearch input{background:white}
+.homeActions{display:flex;gap:10px;margin:24px 0 30px}
+.noProject header nav,.noProject header>.vr,.noProject #quickSave,.noProject #undo,.noProject #redo,.noProject #exportBtn{display:none}
+#toast{max-width:min(580px,88vw);overflow-wrap:anywhere}
+#dlg:has(.projectSheet){width:min(720px,95vw);padding:22px 26px}
+#dlg:has(.saveSheet){width:min(586px,95vw)}
+#dlg:has(.projectSheet,.saveSheet) h2{font-size:21px;font-weight:800}
+#dlg:has(.projectSheet,.saveSheet) h2:before{content:'';display:inline-block;width:5px;height:19px;transform:skew(-14deg);margin:0 10px 0 3px;vertical-align:-2px;background:var(--y)}
+.recentSearch,.folderTop,.sheetFooter,.recLabels,.recentRow,.recentRow>button,.diskItem,.saveNameRow{display:flex;align-items:center}
+.recentSearch{position:relative;gap:10px;margin:7px 0 15px}
+.recentSearch>svg{position:absolute;left:12px;width:16px;height:16px;color:var(--cut)}
+.recentSearch input{min-width:0;flex:1;padding:8px 12px 8px 37px;height:38px}
+.recentSearch button{height:38px}
+.recentList{overflow:auto;max-height:min(46vh,450px);overscroll-behavior:contain;scrollbar-gutter:stable}
+.recentList:empty{display:none}
+.recentRow{border-bottom:1px solid #e6ebee;gap:0;position:relative;padding-right:29px}
+.recentRow:last-child{border-bottom:0}
+.recentRow>button[data-recent]{flex:1;min-width:0;height:66px;padding:0 8px;gap:13px;text-align:left;justify-content:flex-start}
+.recentRow .forgetDoc{position:absolute;right:0;width:27px;padding:0;color:var(--sub)}
+.recentRow .forgetDoc svg{width:15px;height:15px}
+.recentRow button:hover,.diskItem:hover,.sheetFooter button:hover{background:var(--mist)}
+.recentRow button:focus-visible,.diskItem:focus-visible{outline-offset:-2px}
+.fileTile{display:grid;place-items:center;width:62px;height:36px;overflow:hidden;background:var(--mist);border-radius:5px;color:var(--cut);flex:none}
+.nowEditing .fileTile{background:#fff4ac;color:#273744}
+.fileTile img{width:100%;height:100%;object-fit:cover}
+.fileTile svg{width:20px;height:20px}
+.recName{flex:1;min-width:0;text-align:left}
+.recName b,.recName small,.diskItem b,.folderTop b{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.recName b{font-size:15px}
+.recName small,.recCount small{display:block;margin-top:4px;font-size:12px;color:#617180;font-weight:400}
+.recCount,.usedTime,.recAct{flex:none;width:78px;color:#3c4b56;font-size:13px}
+.recCount small{font-family:var(--mono)}
+.usedTime{width:112px;color:#5e6c76;font-size:12px;font-variant-numeric:tabular-nums}
+.recAct{display:flex;align-items:center;gap:3px;width:74px;font-size:12px;justify-content:flex-end}
+.recAct svg,.diskItem svg:last-child{width:15px;height:15px}
+.recLabels{height:27px;color:#697780;font-size:12px;padding:0 138px 0 9px;gap:13px;border-bottom:1px solid var(--line)}
+.recLabels span:first-child{flex:1}.recLabels span:nth-child(2){width:78px}.recLabels span:last-child{width:112px}
+.sheetFooter{border-top:1px solid var(--line);color:#657480;font-size:12px;justify-content:space-between;padding-top:10px;margin-top:9px}
+.sheetFooter button{color:#344956;font-weight:600;font-size:13px}
+.noRecent{display:grid;place-items:center;padding:36px 0;color:#5f6e78}
+.folderTop{gap:10px;margin-bottom:14px}
+.folderTop b{font-size:15px}
+.folderTop>svg{height:25px;width:25px;color:var(--cut)}
+.folderNote{margin:15px 0;color:#596670;font-size:13px;line-height:1.8}
+.folderPath{background:#f2f5f7;border-radius:6px;padding:12px 14px;margin:14px 0}
+.folderPath .row{gap:8px;margin:2px 0 0}
+.pathLabel{font-size:12px;color:#65727a}
+.folderPath code{flex:1;font:13px/1.65 HOS,"Microsoft YaHei",sans-serif;user-select:text;overflow-wrap:anywhere;color:#253442}
+.folderPath button{font-size:12px;padding-inline:9px;border:1px solid #d5dde2;height:29px;background:white}
+.folderPath button:hover{background:#e5ecf1}
+.folderPath button svg{width:14px;height:14px}
+.diskItem{height:46px;width:100%;gap:9px;justify-content:start;text-align:left;border-bottom:1px solid #e7ebee}
+.diskItem b{flex:1;font-weight:600}
+.diskItem span{font-size:13px;color:var(--cut)}
+.saveSheet label{font-size:13px;font-weight:600;display:block;margin-bottom:7px}
+.saveNameRow{position:relative}
+.saveNameRow input{flex:1;width:100%;padding-right:84px}
+.saveNameRow span{font-family:var(--mono);position:absolute;right:12px;color:var(--cut)}
+#saveError,.badFile{font-size:13px;color:#9b400d;line-height:1.7;overflow-wrap:anywhere}
+#dlg:has(.saveSheet)>.row:last-child{gap:8px;flex-wrap:wrap}
+#useDir{max-width:280px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#saveDownload{gap:6px;font-size:13px}
+#saveDownload:not(.primary){color:#435664}
+@media(max-width:1200px){#quickSave{padding-inline:10px}#saved{margin-right:2px}}
+@media(max-width:1040px){#quickSave{width:36px;padding:0;gap:0;font-size:0}header>.vr:first-of-type{margin-right:10px}.brand{margin-right:4px}.brand strong{font-size:23px}.brand svg{width:33px}}
+@media(max-height:820px){:root{--docs:36px;--hd:49px}.docSwitch{font-size:13px}#projectBar>button{height:26px}}
+@media(max-height:650px){:root{--docs:33px;--hd:44px}.docSymbol{width:19px;height:19px}.projectItem{height:calc(100% - 4px)}#quickSave,#files,#exportBtn{height:31px}}

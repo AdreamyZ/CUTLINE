@@ -1,0 +1,120 @@
+/* Export is a local dialog. Keep its keyboard order independent of the workspace. */
+#dlg:has(#exportForm){width:min(670px,96vw);padding:0;color:#213545;border-radius:10px;max-height:94dvh}
+#dlg:has(#exportForm)>.row{padding:13px 20px;margin:0}
+#dlg:has(#exportForm)>.row:first-child{border-bottom:1px solid #dce4ea}
+#dlg:has(#exportForm)>.row:last-child{border-top:1px solid #dce4ea;position:sticky;bottom:0;background:white;z-index:1;gap:12px}
+#dlg:has(#exportForm)>.row:last-child button{height:37px;padding:0 18px;font-weight:700}
+#dlg:has(#exportForm) h2{font-size:18px}
+#exportForm{display:grid;grid-template-columns:193px minmax(0,1fr);font-size:14px}
+#exportForm nav{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:15px 10px 18px;background:#f5f8fa;border-right:1px solid #dce4ea;height:auto}
+#exportForm .exSection{font-size:12px;font-weight:700;color:#597183;padding:4px 12px 5px}
+#exportForm .exSection:not(:first-child){border-top:1px solid #dfe6ec;padding-top:15px;margin-top:9px}
+#exportForm [data-ex]{height:37px;display:flex;align-items:center;justify-content:flex-start;gap:10px;padding:0 12px;border:1px solid transparent;color:#405665;font-size:14px;border-radius:6px;margin:0}
+#exportForm [data-ex] svg{width:18px;height:18px}
+#exportForm [data-ex]:hover{background:#e7eef3}
+#exportForm [data-ex][aria-pressed=true]{background:white;box-shadow:inset 3px 0 #ffdc1f,0 1px 2px #2139490a;color:#1b3445;border-color:#d7e1e8;font-weight:800}
+.exSymbol{font:bold 12px/18px Consolas,monospace;text-align:center;width:18px;box-shadow:inset 0 0 0 1.4px currentColor;border-radius:4px}
+.exMain{padding:22px 24px;display:flex;flex-direction:column;min-width:0}
+.exHeader{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#exTitle{font-size:19px;margin:0;line-height:1.5}
+#exFormat{font:700 12px Consolas,monospace;letter-spacing:.35px;color:#506b7b}
+#exHelp{margin:7px 0 16px;line-height:1.65;min-height:44px;color:#516576;font-size:13px}
+#exportForm .exField{display:block;font-weight:700}
+#exportForm select,#exportForm textarea{display:block;width:100%;min-width:0;margin-top:7px;background:#fbfcfd;border:1px solid #cfdce4;border-radius:5px;font-weight:400;padding:6px 10px;font-size:14px;line-height:1.5}
+#exportForm select{height:36px}
+#exportForm textarea{resize:vertical;min-height:60px;max-height:120px}
+#exportForm small{color:#677b89;font-size:12px;font-weight:400;margin-left:6px}
+#exportForm :is(textarea,select):focus{border-color:#557389;outline:2px solid #e3ecf2}
+#exSummary,#outTip{font-size:12px;color:#576f7f;line-height:1.6;font-weight:400;user-select:text}
+#exSummary{margin-top:6px;font-variant-numeric:tabular-nums}
+#exSpecific{margin:15px 0;border-top:1px solid #e0e6ea;padding-top:15px}
+.exCheck{display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:600;min-height:24px}
+#exportForm [type=checkbox]{cursor:pointer;accent-color:#2c475c;width:16px;height:16px;padding:0;margin:0}
+#exAi .exCheck,#outSize{margin-top:12px}
+#outTip{margin-top:auto;padding:9px 12px;background:#f3f6f9;border-radius:5px}
+#outTip.error{color:#904314;background:#fff4dc}
+.exResult{overflow-wrap:anywhere}
+@media(max-height:720px){
+ #dlg:has(#exportForm)>.row{padding-block:8px}
+ #exportForm nav{padding-block:10px}
+ .exMain{padding:15px 20px}
+ #exHelp{margin:5px 0 10px}
+ #exSpecific{margin:9px 0;padding-top:10px}
+ #exportForm [data-ex]{height:34px}
+}
+@media(max-width:570px){
+ #exportForm{grid-template-columns:1fr}
+ #exportForm nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:0}
+ #exportForm .exSection{display:none}
+ #exportForm [data-ex]{font-size:12px;gap:5px;padding:0 6px}
+}
+@media(min-width:571px) and (min-height:721px){
+ #exportForm{min-height:450px}
+ #exportForm nav{justify-content:flex-start}
+}
+@media(max-height:720px) and (min-width:571px){
+ #exportForm{min-height:400px}
+}
+#exMain,#exTitle{letter-spacing:0}
+#dlg:has(#exportForm){width:min(734px,96vw);padding:0}
+#exportForm .exMain{padding:18px 22px 20px}
+#exportForm #exHelp{line-height:1.6;min-height:0;margin:5px 0 14px}
+#exportForm #exSpecific{margin:12px 0;padding-top:12px}
+#exSteps{margin-top:auto}
+#exportForm #exSpecific[hidden]~#exSteps{padding-top:16px}
+#outTip.error{margin:10px 0}
+.stepHelp{background:#f2f6f8;border-radius:6px;padding:12px 15px;color:#3b5364;font-size:13px;line-height:1.65;user-select:text}
+.stepHelp b{display:block;color:#213947;margin-bottom:4px}
+.stepHelp ol{margin:6px 0 0;padding-left:1.4em}
+.stepHelp li{padding-left:2px;margin:5px 0 0}
+.stepHelp li::marker{font:700 13px var(--mono);color:#405869}
+.exLevel{border:0;margin:0 0 12px;padding:0;min-width:0}
+.exLevel legend{font-weight:700;padding:0;margin-bottom:7px}
+.exLevel>div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#eaf0f3;padding:3px;border-radius:7px}
+.exLevel label{position:relative;cursor:pointer}
+.exLevel input{position:absolute;opacity:0;width:1px;height:1px}
+.exLevel span{display:flex;align-items:center;justify-content:center;line-height:32px;color:#435b6b;font-size:13px;font-weight:500;border-radius:5px}
+.exLevel input:checked+span{background:white;box-shadow:0 1px 3px #2a485425;color:#193244;font-weight:bold}
+.exLevel input:checked+span:before{content:"";border:solid #213747;border-width:0 2px 2px 0;transform:rotate(45deg);width:5px;height:9px;margin-right:9px;margin-bottom:3px}
+.exLevel label:hover span{background:#f8fafb}
+.exLevel input:focus-visible+span{outline:2px solid #5a788b}
+#exportForm #levelHint{display:block;line-height:1.5;margin:6px 0 0;font-size:12px;color:#475e6d}
+#exportForm.isAi #exHelp{display:none}
+#exportForm.isAi .exHeader{margin-bottom:12px}
+#exportForm.isAi .stepHelp{padding:9px 12px}
+#exportForm.isAi .stepHelp b{display:inline;margin-right:9px}
+#dlg:has(.stepHelp){color:#233a4b}
+@media(max-height:740px){
+ #exportForm .exMain{padding:12px 17px 14px}
+ #exportForm.isAi #exSpecific{margin-block:8px;padding-top:9px}
+ #exportForm .exLevel{margin-bottom:9px}
+ #exportForm.isAi #exMovie{margin-block:0}
+ #exportForm .exField select{height:32px;padding:4px 9px}
+ #exportForm #outSize,#exAi .exCheck{margin-top:7px}
+ #exportForm #exIntent{min-height:44px;height:48px;padding:4px 8px}
+ #exportForm.isAi .exHeader{margin-bottom:6px}
+ .stepHelp{font-size:12.5px}
+}
+@media(min-width:571px){#exportForm{min-height:min(460px,calc(94dvh - 115px))}#exportForm.isAi .exMain{max-height:calc(94dvh - 132px);overflow:auto}}
+
+@media(min-width:571px){
+ #exportForm.isAi #exSpecific{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:11px 20px}
+ #exportForm.isAi #exAi{display:contents}
+ #exportForm.isAi :is(.exLevel,#exAi>.exField){grid-column:1/-1;margin:0}
+ #exportForm.isAi #exAi .exCheck{margin:0;grid-column:1;min-height:34px}
+ #exportForm.isAi #outSize{display:flex;align-items:center;margin:0;min-width:0;gap:7px}
+ #exportForm.isAi #outSize span{font-size:12px;white-space:nowrap;color:#526678;font-weight:500}
+ #exportForm.isAi #dimensions{margin:0;min-width:0;font-size:13px;padding-inline:6px}
+}
+@media(min-width:571px) and (max-height:740px){
+ #exportForm.isAi .exMain{max-height:calc(94dvh - 108px)}
+ #exportForm.isAi #exSpecific{row-gap:8px}
+ #exportForm.isAi .stepHelp{font-size:12px;padding:6px 9px}
+}
+@media(min-width:571px) and (max-height:620px){
+ #exportForm.isAi .exHeader{margin-bottom:4px}
+ #exportForm.isAi #exSpecific{padding-top:6px;margin-block:6px}
+ #exportForm.isAi #levelHint{margin-top:4px}
+ #exportForm.isAi .exMain{padding-block:8px}
+}
+@media(min-width:571px) and (max-width:720px){#exportForm.isAi #outSize span{display:none}}

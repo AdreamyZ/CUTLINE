@@ -1,0 +1,304 @@
+/* Shot and layer controls live entirely in their own docks. */
+#preview{touch-action:none;cursor:default}
+#handles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#props:has(>.shotNavigation){
+ --shotPad:clamp(12px,7.4cqw,24px);--partGap:21px;--fieldHeight:36px;
+ container:shotFields / size;min-height:0;min-width:0;gap:0;overflow-anchor:none;
+ padding:20px var(--shotPad) 10px;scrollbar-gutter:auto;color:#202b35
+}
+.shotNavigation,.shotTiming,.partHead,.artAction{display:flex;align-items:center;min-width:0}
+.shotNavigation{height:24px;gap:1px;margin-right:-6px}
+.shotTiming{gap:11px;font-weight:600;font-size:13px;line-height:20px;white-space:nowrap;color:#586b79;font-variant-numeric:tabular-nums}
+.shotTiming>span:first-child{flex:none;min-width:45px;text-align:center;padding-inline:6px;border-radius:4px;color:white;background:#263944;font:700 14px/24px var(--mono)}
+#props .shotNavigation button.icon{height:28px;width:28px;padding:0;color:#435562}
+#props .shotNavigation button:disabled{opacity:.4}
+#props .shotNavigation svg,.shotJoin svg{height:16px;width:16px;stroke-width:1.75}
+#props .shotNavigation #more svg{width:17px;height:17px}
+.shotPart{display:flex;flex-direction:column;gap:7px;min-width:0}
+#shotIdentity{margin-top:17px}
+#shotDescription{margin-top:var(--partGap);padding-bottom:14px}
+.shotPart .partHead{min-height:20px;gap:8px}
+.shotPart .partHead label{font-size:14px;line-height:20px;font-weight:700;white-space:nowrap}
+#props #shotIdentity #name,#props #shotDescription #desc,#props #shotDescription .flexFields label>select{
+ box-sizing:border-box;display:block;width:100%;border:1px solid #d8dfe3;border-radius:5px;background:#f6f8f9;
+ padding:5px 10px;color:#202b35;height:var(--fieldHeight);font-size:14px;font-weight:500;line-height:20px
+}
+#props #shotIdentity #name{font-size:15px;text-overflow:ellipsis}
+#props #shotDescription #desc{
+ font-size:14.5px;line-height:24px;font-weight:400;border-color:#dce2e6;border-radius:6px;color:#435562;
+ resize:vertical;min-height:60px;height:clamp(76px,calc(100cqh - 318px),320px);max-height:70vh;padding-block:9px
+}
+#props #shotDescription .flexFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0}
+#props #shotDescription .flexFields label{display:grid;grid-template-columns:minmax(0,1fr);font-weight:700;font-size:13.5px;line-height:20px;position:relative;gap:7px;min-width:0}
+#props #shotDescription .flexFields label>select{margin:0;cursor:pointer;appearance:none;min-width:0;padding-right:25px;text-overflow:ellipsis}
+#props #shotDescription .flexFields label>svg{position:absolute;right:9px;bottom:calc(var(--fieldHeight) / 2 - 7px);width:14px;height:14px;color:#435562;pointer-events:none;stroke-width:1.75}
+#props #shotDescription .flexFields select:hover{border-color:#aabcc7}
+#props #shotIdentity #name:focus,#props #shotDescription #desc:focus,#props #shotDescription .flexFields select:focus{
+ background:#fff;border-color:#8397a3;box-shadow:0 0 0 2px #6983981a
+}
+#shotDescription .actionHead{margin-top:8px;font-weight:700;color:#263944}
+.artAction{gap:10px;margin-top:6px}
+.artAction b{font:600 12px var(--mono);color:#465b69}
+#props #shotDescription .artAction input{min-width:0;height:30px;font-size:13px;padding:4px 8px}
+.shotJoin{margin-top:auto;border-top:1px solid #dce2e6;padding:10px 0}
+#shotJoinLink{width:100%;padding:0 2px;height:36px;gap:7px;color:#435562;font-size:13px;font-weight:500}
+#shotJoinLink:hover{background:#eef3f6;color:#202b35}
+#shotJoinLink svg:last-child{width:14px;height:14px}
+.shotReplaceList{padding:12px 12px 12px 30px;background:#f4f7f9;border-radius:6px;line-height:1.8;overflow-wrap:anywhere;color:#435562}
+.shotReplaceList b{font-weight:650;color:#202b35}
+@container shotFields (max-height:410px){
+ #shotIdentity{margin-top:10px}
+ #shotDescription{margin-top:12px;padding-bottom:9px}
+ #props .shotPart{--fieldHeight:32px;gap:4px}
+ #props #shotDescription #desc{padding-block:5px;font-size:14px;line-height:21px;height:clamp(62px,calc(100cqh - 265px),135px)}
+ #props #shotDescription .flexFields{margin-top:6px}
+ #props #shotDescription .flexFields label{gap:4px}
+ #props .shotJoin{padding-block:5px}
+}
+@container shotFields (max-width:218px){
+ .shotTiming{gap:7px;font-size:12px}
+ .shotTiming>span:first-child{min-width:38px;padding-inline:5px;font-size:13px}
+ #props .shotNavigation button.icon{width:24px}
+ #props #shotDescription .flexFields{gap:7px}
+ #props #shotDescription .flexFields label>select{padding-inline:6px 17px;font-size:13px}
+ #props #shotDescription .flexFields label>svg{right:4px}
+}
+@media(max-height:770px){#props:has(>.shotNavigation){padding-block:12px 5px}}
+
+/* The content header and insert tools stay visible as the layer list scrolls. */
+#artPanel{container-type:inline-size;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;border-left:1px solid var(--line);background:white;color:#202b35}
+#artBody{display:flex;flex-direction:column;min-height:0;flex:1;--artPad:clamp(13px,6.6cqw,23px)}
+#artHeader{flex:none;min-width:0}
+#artNav{display:flex;align-items:center;gap:6px;height:var(--dockH,46px);border-bottom:1px solid var(--line)}
+#artNav h3{margin:0;font-size:15.5px;font-weight:700}
+.artShot{font-size:13px;font-weight:500;color:#586b79;margin-right:10px}
+#artPanel svg{height:16px;width:16px;stroke-width:1.75}
+#artPanel button.icon{width:28px;height:28px;color:#586b79;padding:0}
+#artPanel button.icon:hover{background:#dce6eb;color:#202b35}
+#artPanel #artTools{height:52px;display:flex;justify-content:space-between;align-items:center;gap:2px;margin:0 calc(var(--artPad) - 4px);border-bottom:1px solid #dce2e6}
+#artPanel #artTools button{gap:5px;padding:0 4px;font-size:13.5px;font-weight:600;color:#435562;border:0;height:32px;white-space:nowrap}
+#artPanel #artTools button:hover,.toolToggle:hover{background:#eff3f5}
+#artPanel #artTools button.on,.toolToggle.on{background:#e9f0f5;color:#2e6483}
+#artScroll{flex:1;min-height:0;overflow:auto;overflow-anchor:none;overscroll-behavior:contain;padding:0 var(--artPad) var(--artPad)}
+#artScroll :is(input,textarea,.artLine,.layerRow,summary){scroll-margin-block:7px}
+#artPanel :is(.artLine,.artTitle,.layerRow,.artStackTop,.artColor,.artNumber){display:flex;align-items:center;min-width:0}
+.artSub{font-size:13px;color:#586b79;line-height:18px}
+.artStackTop{gap:13px;height:51px}
+.artStackTop .artSub{font-size:14px;font-weight:700;color:#202b35}
+.artStackTop small{color:#586b79;font:600 13px var(--mono)}
+#artPanel .artColor{gap:5px;cursor:pointer;white-space:nowrap;font-size:12px;color:#516372}
+#artPanel .artColor input{width:25px;height:25px;padding:2px;cursor:pointer;background:white;border:1px solid #cdd5d9;border-radius:5px}
+.artColor input::-webkit-color-swatch-wrapper{padding:0}
+.artColor input::-webkit-color-swatch{border:none;border-radius:3px}
+#artPanel .artStackTop .artColor{flex-direction:row-reverse;font-size:13px;gap:10px;font-weight:500;color:#586b79}
+#artPanel .artStackTop .artColor input{width:20px;height:20px;border:0;padding:2px;margin-right:-2px}
+.artStackTop input::-webkit-color-swatch{box-shadow:inset 0 0 0 1px #21303b21}
+.artStackTop input::-moz-color-swatch{border-radius:3px;border:1px solid #21303b21}
+#artPanel .artColor input:focus-visible{outline:2px solid #8397a3;outline-offset:1px}
+.artStack{position:relative;margin-inline:-8px;max-height:clamp(120px,22vh,264px);overflow:auto;scroll-padding-block:3px}
+.layerRow{height:40px;gap:1px;padding:0 2px 0 4px;border-radius:5px}
+.layerRow:hover{background:#f5f7f8}
+.layerRow.selected{background:#eef3f6}
+.layerRow .layerPick{display:flex;min-width:0;align-items:center;justify-content:flex-start;flex:1;padding:0 2px;gap:11px;font-size:13.5px;font-weight:500;color:#202b35;height:34px}
+.layerRow.selected .layerPick{font-weight:600}
+.layerRow .layerPick:hover{background:transparent}
+.layerRow :focus-visible{outline-offset:-2px}
+.layerPick span:last-child,#artFont span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.layerBadge{display:inline-grid;place-items:center;border-radius:3px;background:#edf1f3;width:43px;height:26px;overflow:hidden;flex:none;color:#415564}
+.layerBadge img{width:100%;height:100%;object-fit:cover}
+.layerBadge canvas{display:block;width:43px;height:26px;background:repeating-conic-gradient(#dde4e7 0 25%,#eef2f4 0 50%) 0 0/12px 12px}
+.layerMuted .layerPick{opacity:.5}
+#artPanel .layerRow [data-layer-cmd="lock"] svg,#artPanel .layerState:last-child svg{width:14px;height:14px}
+.layerPick[draggable="true"]{cursor:grab}
+.layerPick[draggable="true"]:active{cursor:grabbing}
+.layerRow.lifting{opacity:.45}
+.layerRow.dropAbove,.layerRow.dropBelow{position:relative}
+.layerRow.dropAbove::after,.layerRow.dropBelow::after{content:'';position:absolute;inset-inline:0;height:3px;background:#657b8b;pointer-events:none}
+.layerRow.dropAbove::after{top:0}.layerRow.dropBelow::after{bottom:0}
+.layerPick>*{pointer-events:none}
+#reuseShotArt,#blankArt{display:flex;width:calc(100% - 16px);margin:0 8px;gap:7px;min-height:35px;border-radius:5px;font-size:13px;color:#435562}
+#reuseShotArt{background:#eef3f6;color:#2d5369;font-weight:600}
+#reuseShotArt:hover{background:#e1ebf1}
+body.playing #reuseShotArt{display:none}
+body:not(.playing) #reuseShotArt+#blankArt{margin-top:5px}
+#blankArt{border:1px dashed #cdd8de;color:#586b79}
+#blankArt:hover{background:#f5f8f9;border-color:#aebfc9}
+
+/* The active layer has one collapsible inspector. Reordering and destructive
+   actions stay in the row's menu so the controls fit a narrow panel. */
+#selectedArt{border-top:1px solid #dce2e6;margin-top:18px}
+#selectedArt>summary,#artTransform>summary{cursor:pointer;list-style:none}
+#selectedArt summary::-webkit-details-marker{display:none}
+#selectedArt .artTitle{height:54px;gap:9px;color:#435562}
+#selectedArt .artTitle b{font-size:14px;font-weight:700;color:#202b35}
+#selectedArt:not([open]) .artTitle svg:last-child{transform:rotate(-90deg)}
+.artProperties,.penGuide{display:grid;gap:12px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.artLine{gap:7px;flex-wrap:wrap}
+#selectedArt .artLine>button:not(.icon),.penGuide button{border:1px solid #ccd6dc;font-size:13px;border-radius:6px;padding:0 8px;gap:4px;height:32px;background:white;white-space:nowrap}
+#selectedArt .artLine>button:hover,.penGuide button:hover{background:#f2f6f8}
+#selectedArt .artLine>button.on,#selectedArt #imageFits button[aria-pressed=true]{background:#eff2f4;border-color:transparent}
+#selectedArt .artLine>button.on:hover,#selectedArt #imageFits button[aria-pressed=true]:hover{background:#e5edf2}
+#artPanel .artFits{gap:9px;flex-wrap:nowrap}
+#artPanel .artFits button{flex:1;min-width:0}
+#artPanel .showHidden{height:30px;font-size:12px;color:#566570;background:#e7edf0}
+#artPanel .artNumber{gap:5px;font-size:12px;white-space:nowrap;color:#465b69;flex:1 1 62px}
+#artPanel .artNumber input,#artPanel .imageOpacity input[type=number]{
+ height:30px;font:600 13px var(--mono);line-height:16px;padding:3px 1px 3px 6px;background:white;
+ color:#273741;width:0;min-width:36px;flex:1;text-align:left;appearance:textfield
+}
+#artPanel .artNumber input::-webkit-inner-spin-button{opacity:.6}
+#artPanel .imageDimensions{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) 33px minmax(0,1fr);gap:8px;margin-top:6px}
+#artPanel .imageDimensions .artNumber{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;font-size:13px;line-height:20px;font-weight:500;color:#586b79}
+#artPanel .imageDimensions .artNumber input{height:33px;width:100%;padding:0 3px;font-size:14px;text-align:center;color:#435562;border:1px solid #dce2e6;border-radius:5px}
+#artPanel .imageDimensions input::-webkit-inner-spin-button,#artPanel .imageOpacity input::-webkit-inner-spin-button{display:none}
+#imageRatio{display:flex;height:33px;width:33px;padding:0;color:#586b79;background:white;border:1px solid #dce2e6;border-radius:5px}
+#imageRatio[aria-pressed=true]{border-color:transparent;background:#e9f0f5;color:#2e6483}
+#imageRatio:hover{border-color:#aabcc7}
+.imageOpacity{display:flex;align-items:center;gap:clamp(10px,7cqw,22px);height:34px;font-size:13px;font-weight:500;color:#586b79;white-space:nowrap}
+.imageOpacity label:last-child{display:flex;align-items:center;gap:1px;font:600 13px var(--mono);color:#435562}
+#artPanel .imageOpacity input[type=number]{text-align:right;flex:none;width:38px;min-width:0;padding:0;height:27px;border-color:transparent;color:inherit}
+#artPanel .imageOpacity input[type=number]:hover{border-color:#dce2e6}
+#artPanel #imageAlpha{appearance:none;min-width:0;width:0;flex:1;margin:0 0 0 5px;padding:0;border:0;cursor:pointer;height:22px;background:linear-gradient(#627e91,#627e91) no-repeat center/100% 3px}
+#imageAlpha::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#fff;border:1.5px solid #435562}
+#imageAlpha::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:1.5px solid #435562}
+#artPanel #imageAlpha:focus-visible{outline:2px solid #8397a3;outline-offset:1px}
+#artPanel #selectedArt input[type=number]:focus,#artPanel #artText:focus{border-color:#8397a3;box-shadow:0 0 0 2px #6983981a}
+.transformRow{position:relative;margin-top:-2px}
+#artTransform{border-top:1px solid #dce2e6;color:#435562;font-size:14px}
+#artTransform summary{display:flex;align-items:center;gap:9px;height:52px;font-weight:500}
+#artTransform[open]>summary svg{transform:rotate(90deg)}
+#artTransform .artLine+.artLine{margin-top:8px}
+.transformRow [data-toggle="auto"]{position:absolute;top:13px;right:0;background:white;border:1px solid #dae1e4;padding:0 7px;font-size:12px;height:26px;color:#3d5261}
+.transformRow [data-toggle="auto"].on{background:#e9f0f5;border-color:transparent}
+#selectedArt .toolToggle b,#selectedArt .toolToggle i{font:700 16px Arial}
+#selectedArt .toolToggle i{font:italic 700 16px Georgia}
+#selectedArt #artFont{display:flex;flex:1.4;min-width:58px;justify-content:space-between}
+#artPanel #artText{width:100%;resize:vertical;min-height:48px;height:62px;font-weight:500;padding:6px 9px;color:#1b2e3d;background:white;font-size:14px;line-height:1.5}
+#artPanel .artAlign{background:#e9eef1}
+#artPanel .artAlign button{padding:0;width:26px;height:25px;color:#4c606c}
+#artPanel .artAlign button.active{background:#fff;color:#172633}
+#artPanel .artAlign button svg{width:15px;height:15px}
+.textOutline{justify-content:space-between}
+#artPanel #textStroke{padding:0;gap:6px;height:29px;background:transparent;color:#263a49;font-size:13px;border:0}
+#textStroke i{width:26px;height:15px;border-radius:9px;background:#b5c1c9;position:relative;box-shadow:inset 0 0 0 1px #00000008}
+#textStroke i:before{content:'';position:absolute;inset:2px auto auto 2px;height:11px;width:11px;border-radius:50%;background:white;box-shadow:0 1px 3px #121f2d2e}
+#textStroke[aria-checked=true] i{background:#435562}
+#textStroke[aria-checked=true] i:before{left:13px;background:#fff}
+#textStroke:hover i{outline:2px solid #a7b6c055}
+.outlineFields{border:0;margin:0;padding:0;display:flex;gap:10px;align-items:center;min-width:0;flex:0 1 60%;max-width:180px}
+.outlineFields:disabled{opacity:.47;pointer-events:none}
+#artPanel .artLine.typeMetrics .artNumber:last-child{flex:1.28}
+
+.penGuide{background:#f4f7f9;border-radius:6px;padding:10px;gap:7px;margin-top:10px}
+#artPanel .penGuide p{font-size:13px;line-height:1.6;color:#455764;margin:0}
+#artPanel .penGuide .artLine button{flex:1;font-size:12px;padding:0 4px;white-space:nowrap}
+.penGuide .artLine .primary{background:#263944;color:#fff;border-color:#263944}
+#artScroll.joinArt{padding-top:18px}
+.joinArtLabel{font-weight:600;color:#586b79;font-size:13px;line-height:20px}
+.joinArt h3{font-size:18px;line-height:26px;font-weight:700;margin:9px 0 13px;overflow-wrap:anywhere}
+.joinArt .artStack{margin-top:8px;max-height:none}
+.joinArt .layerRow:hover{background:transparent}
+.layerState{flex:none;width:28px;text-align:center;color:#586b79}
+.emptyLayerList{display:block;padding:5px 8px;font-size:13px;color:#6a7c87}
+.joinArt p{display:flex;align-items:center;gap:8px;margin:10px 0 19px;padding-top:19px;border-top:1px solid #dce2e6;font-size:13px;line-height:22px;color:#586b79}
+#editJoinTarget{width:min(100%,140px);height:36px;font-size:14px;font-weight:500;color:#202b35;border:1px solid #ccd6dc;gap:18px;border-radius:6px}
+.joinArt .artStack+#editJoinTarget{margin-top:18px}
+.shapePicker{display:grid;grid-template-columns:repeat(4,72px);gap:4px;padding:4px}
+.shapePicker button{height:70px;flex-direction:column;font-size:12px;gap:7px;padding:0}
+.shapePicker button:hover,.fontPicker button.selected{background:#fff5ad}
+.shapePicker canvas{display:block;width:48px;height:30px}
+.fontPicker{width:288px;padding:5px;display:grid;gap:7px}
+#faceRows{max-height:min(34vh,270px);overflow:auto}
+#faceRows button{width:100%;justify-content:flex-start;font-size:15px;text-align:left;line-height:1.4;padding:6px 10px;height:auto}
+.fontPicker .tip{font-size:12px}
+
+@container(max-width:345px){
+ #artPanel .artLine{gap:5px}
+ #selectedArt .artLine>button:not(.icon):not(#textStroke){padding:0 6px;font-size:12px}
+ #selectedArt #imageFits button{font-size:13px}
+ #artPanel .artAlign button{width:22px}
+ #artPanel .artNumber{gap:4px}
+ #artPanel .artColor{gap:3px}
+ #artPanel .artAlign{gap:0}
+ #artPanel .artNumber input::-webkit-inner-spin-button{display:none}
+ #artPanel .artNumber input{padding-inline:3px;text-align:center}
+ #artPanel .outlineFields{gap:7px}
+ #artPanel #textStroke{font-size:12px}
+ #artPanel .typeMetrics .artNumber,#artPanel #artTransform .artNumber{flex-flow:column;align-items:stretch;flex-basis:0}
+ #artPanel .typeMetrics .artNumber input,#artPanel #artTransform .artNumber input{width:100%;flex:none}
+ #artPanel #artTransform .artFits button{font-size:12px;padding-inline:2px}
+ #artPanel .artFits{gap:8px}
+}
+@container(max-width:280px){
+ #artBody{--artPad:13px}
+ #upper #artPanel #artNav .artShot{display:inline;font-size:12px;margin-inline:2px 5px}
+ #artPanel #artTools button{font-size:12.5px;gap:3px;padding:0 2px}
+ #artPanel #artTools svg{width:14px}
+ #artPanel .layerPick{gap:7px}
+ #artPanel .layerRow button.icon{width:24px}
+ #artPanel .layerBadge,#artPanel .layerBadge canvas{width:37px;height:23px}
+ #artPanel .artFits{gap:5px}
+ #artPanel .imageDimensions{gap:5px}
+ #artPanel .imageOpacity{gap:8px}
+ #artPanel .outlineFields{flex-basis:auto;max-width:100%}
+ #artPanel .artTitle{height:46px}
+ #artPanel .artStackTop{height:44px}
+ #artPanel #artTransform .artFits{flex-wrap:wrap}
+ #artPanel #artTransform .artFits button{flex:1 0 56px}
+ #artPanel #artFont{min-width:45px}
+ #artPanel .penGuide .artLine{display:grid;grid-template-columns:1fr 1fr}
+}
+@container(max-width:225px){
+ #upper #artPanel #artNav{gap:2px;padding-inline:5px}
+ #upper #artPanel #artNav .artShot{margin:0}
+ #artPanel #artTools button{font-size:12px;flex-direction:column;gap:1px;height:40px;padding-inline:3px}
+ #artPanel .imageDimensions{grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr)}
+ #artPanel #imageRatio{width:26px}
+ #artPanel .imageDimensions .artNumber input{font-size:12px;padding:0}
+ #artPanel .imageOpacity{font-size:12px}
+ #artPanel .layerRow .layerBadge{width:30px;height:20px}
+}
+@media(max-height:810px){
+ #artPanel #artTools{height:44px}
+ #artPanel .artStackTop{height:42px}
+ #artPanel #selectedArt{margin-top:10px}
+ #artPanel .artTitle,#artPanel #artTransform summary{height:42px}
+ #artPanel .artProperties{gap:8px}
+ #artPanel .imageDimensions{margin-top:2px}
+ #artPanel .imageDimensions .artNumber{gap:3px}
+ #artPanel .transformRow [data-toggle="auto"]{top:8px}
+ #artPanel .layerRow{height:36px}
+}
+@container(max-width:510px){
+ #stage .film{width:min(calc(100cqw - 26px),calc((100cqh - 22px) * var(--project-aspect,1.77777778)))}
+ #stage .mat{inset:10px}
+ #monitor{top:8px;left:8px}
+ #monitor b{font-size:11px;padding:3px 6px}
+}
+@container(max-width:405px){
+ #transport{gap:3px;padding-inline:5px}#transport .tc b{font-size:14px}
+ #transport .playgroup,#transport .aux{gap:0}#transport button.icon{width:25px}#transport #play{width:32px;height:32px}
+ #transport .icon svg{width:16px;height:16px}
+}
+
+/* A compact HSV panel keeps the image visible while sampling colors. */
+#pop:has(#artPicker){padding:11px 12px;border-color:#c9d2da;box-shadow:0 6px 22px #17293622,0 1px 3px #17293610}
+#artPicker{width:224px;display:grid;gap:11px;--chip:24px}
+#artPicker .colorBar{display:flex;align-items:center;gap:7px}
+#artPicker .colorBar b{font-size:14px;color:#182936}
+#artPicker button{padding:0 8px;font-size:13px;height:29px}
+#artPicker #eyeInk{width:26px;padding:0;color:#354e5d;height:26px}
+#artPicker #oldInk,#artPicker #newInk{height:var(--chip);width:32px;display:block;box-shadow:inset 0 0 0 1px #19263620;border-radius:4px 0 0 4px;transition:none}
+#artPicker #newInk{margin-left:-7px;border-radius:0 4px 4px 0}
+#oldInk:hover{outline:1px solid #627583;outline-offset:1px}
+#inkSV{height:132px;position:relative;cursor:crosshair;border-radius:4px;touch-action:none;background-image:linear-gradient(transparent,#000),linear-gradient(90deg,white,transparent);box-shadow:inset 0 0 0 1px #101e3011}
+#inkSV:focus{outline:none}
+#inkSV i{position:absolute;width:13px;height:13px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #2228,0 1px 4px #0006;pointer-events:none;transform:translate(-50%,-50%)}
+#inkHue{display:block;appearance:none;padding:0;border:none;margin:2px 0;width:100%;height:12px;border-radius:3px;cursor:ew-resize;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+#inkHue::-webkit-slider-thumb{appearance:none;border:2px solid white;width:9px;height:18px;border-radius:3px;box-shadow:0 0 0 1px #13263688,0 1px 3px #0003}
+#inkHue::-moz-range-thumb{background:transparent;border:2px solid white;width:7px;height:16px;border-radius:3px;box-shadow:0 0 0 1px #13263688}
+#artPicker .codeInk{display:flex;align-items:center;padding:0 7px;height:30px;font:600 13px var(--mono);border:1px solid #d3dde4;border-radius:4px;background:white}
+#artPicker .codeInk span{color:#647582}
+#artPicker #inkHex{font:inherit;padding:0 0 0 5px;letter-spacing:.5px;width:63px;border:0;text-transform:uppercase;background:none;color:#20303d}
+#artPicker .codeInk:focus-within{border-color:#8495a2}#artPicker .codeInk:has(input[aria-invalid]){border-color:#b84431}
+@media(max-height:650px){#inkSV{height:111px}}
