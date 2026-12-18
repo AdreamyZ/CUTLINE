@@ -1,0 +1,6 @@
+* text=auto eol=lf
+src/lib/*-LICENSE.txt -text
+*.png binary
+*.jpg binary
+*.cutline binary
+*.mp4 binary
