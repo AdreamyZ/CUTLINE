@@ -217,7 +217,7 @@ function wireRecent(root){
 }
 function showProjectHome(){
  const home=$('#projectHome');
- document.body.classList.add('noProject');document.title='开始 · CUTLINE V15.0 音乐分镜工作台';
+ document.body.classList.add('noProject');document.title='开始 · CUTLINE v0.1.0 音乐分镜工作台';
  $('#desk').hidden=$('#board').hidden=true;home.hidden=false;reflectStatus();
  home.innerHTML=startScreen();
  home.querySelector('.newQuiet').onclick=()=>quietDialog();

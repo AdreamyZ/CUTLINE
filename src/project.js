@@ -53,9 +53,9 @@ function help(){dialog('编排工作台',`<p>本工作台在本机运行，可�
 <p><b>切镜与沿用</b>　切出的下一个镜头默认留空。暂停后在画面内容里选「沿用前镜画面」，只复制画面，保留本镜文字说明和转场。选中接缝后，黄色短线表示过渡时长。原转场说明与两侧画面可能不符时，核对后点击「待复核」。</p>
 <p><b>快速配图</b>　拖入镜头或 Ctrl + V 粘贴。Shift 拖入多张图会顺次填入多个镜头。双击镜头可选图，单击两镜之间的按钮设计转场，按住左右拖动调整切点。点 A/B 可以在同一段音乐里试两种切法。</p>
 <p><b>工程标签</b>　点标签切换，拖动排序，双击改名，中键关闭。Alt + 1 至 9 直接切换。可在「最近工程」恢复关闭的标签。</p>
-<p><b>保存工程</b>　Ctrl + S 新存一版，如 分镜_V001.cutline。选择工程文件夹后会自动递增编号，保留旧文件。Ctrl + Shift + S 修改名称或位置，Ctrl + O 打开。V15.0 可读取旧版工程，新保存的工程请用 V15.0 打开。浏览器自动保存每个工程的本机草稿。换电脑或清理浏览器前请保存独立文件。</p>
+<p><b>保存工程</b>　Ctrl + S 新存一版，如 分镜_V001.cutline。选择工程文件夹后会自动递增编号，保留旧文件。Ctrl + Shift + S 修改名称或位置，Ctrl + O 打开。v0.1.0 可读取旧版工程，新保存的工程请用 v0.1.0 打开。浏览器自动保存每个工程的本机草稿。换电脑或清理浏览器前请保存独立文件。</p>
 <p><b>导出</b>　编排稿可选干净或审阅小样。AI 创作参考包含 JSON、图片分镜表和音乐，也能附加视频。需要继续编辑时，单独选择对应软件的交接包。用 Ctrl + S 保存可在本机重开的完整工程。</p>
-<p><b>撤销与重做</b>　Ctrl + Z 撤销，Ctrl + Shift + Z 重做。每个打开的标签有单独的历史。标签名旁的圆点表示有修改尚未另存。</p><hr><p class="muted">CUTLINE V15.0　·　仅本地处理。音乐分析仅供参考。图标来自 Lucide，交接包使用 fflate，视频封装使用 mp4-muxer 和 webm-muxer。</p>${licenseLink()}`);wireLicense(dlg)}
+<p><b>撤销与重做</b>　Ctrl + Z 撤销，Ctrl + Shift + Z 重做。每个打开的标签有单独的历史。标签名旁的圆点表示有修改尚未另存。</p><hr><p class="muted">CUTLINE v0.1.0　·　仅本地处理。音乐分析仅供参考。图标来自 Lucide，交接包使用 fflate，视频封装使用 mp4-muxer 和 webm-muxer。</p>${licenseLink()}`);wireLicense(dlg)}
 on('#help',help)
 function makeShots(a,b){let list=[];
  shots().forEach((s,i)=>{
@@ -77,7 +77,7 @@ const deliveries={
 const exportGuides={
   pr:['完整解压 ZIP，双击「定位素材.html」，点击「下载已定位的 XML」。','在 PR 新建项目，点「文件 → 导入」，选择刚下载的 Premiere_linked.xml。','在项目面板双击序列，确认音乐与画面后保存为 .prproj。保留 media 文件夹。'],
   resolve:['完整解压 ZIP，双击「定位素材.html」，点击「下载已定位的 XML」。','打开达芬奇项目，点「文件 → 导入 → 时间线」，选择 Resolve_linked.xml。','确认帧率，打开新时间线。保留 media 文件夹，若素材离线请重新链接。'],
-  ae:['完整解压 ZIP，在 AE 新建项目，点「文件 → 脚本 → 运行脚本文件」。','选择解压目录里的 CUTLINE_AE_V15.jsx。打开带 [V15] 的「00 总合成」。','在时间轴双击任意镜头，底层应为该镜 WAV。无需再拖入音频。另存 .aep 并保留素材。'],
+  ae:['完整解压 ZIP，在 AE 新建项目，点「文件 → 脚本 → 运行脚本文件」。','选择解压目录里的 CUTLINE_AE_v0_1_0.jsx。打开带 [v0.1.0] 的「00 总合成」。','在时间轴双击任意镜头，底层应为该镜 WAV。无需再拖入音频。另存 .aep 并保留素材。'],
   blender:['完整解压 ZIP，打开 Blender，切换到「脚本」工作区。','在文本编辑器点「文本 → 打开」，选择 Import_Blender.py。鼠标移到编辑器上按 Alt + P。','在新场景的「视频序列编辑器」查看时间线。另存 .blend，保留解压目录。'],
   ai:['把 JSON、分镜表 JPG 和音乐一起交给 AI。'],
   board:['解压后查看 JPG。镜头时间、完整说明和动作点都在 shots.csv 中。'],
@@ -187,7 +187,7 @@ async function startExport(target,start,end,width,height,options={}){
   }
   if(signal.aborted)throw new DOMException('取消','AbortError');
   const label=start===0&&end===last()?'':code(at(start))+(at(start)!==at(end-1)?'-'+code(at(end-1)):'');
-  const filename=[P.title,options.revision,label,name,target==='ae'?'V15':target==='ai'?Delivery.levels[options.level].label:''].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
+  const filename=[P.title,options.revision,label,name,target==='ae'?'v0.1.0':target==='ai'?Delivery.levels[options.level].label:''].filter(Boolean).join('_').replace(/[\\/:*?"<>|]/g,'_')+'.'+ext;
   download(result,filename);
   dialog('已生成'+(target==='ai'?' · '+Delivery.levels[options.level].label+' · ':' ')+name,'<p class="exResult">'+esc(filename)+'　'+(result.size/1048576).toFixed(1)+' MB</p><p class="tip">已发起浏览器下载。</p>'+useSteps(target,withClip),'<button id="again" class="outline">再次下载</button><button class="primary" id="done">完成</button>');
   on('#again',()=>download(result,filename));on('#done',()=>dlg.close());dlg.addEventListener('close',()=>{result=null},{once:true});

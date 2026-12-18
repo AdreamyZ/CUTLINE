@@ -134,7 +134,7 @@ function record(){
  buttons()
 }
 function changed(props=true){
- $('#songTitle').textContent=P.title;$('#artist').textContent=P.artist;document.title=P.title+' · CUTLINE V15.0 音乐分镜工作台';
+ $('#songTitle').textContent=P.title;$('#artist').textContent=P.artist;document.title=P.title+' · CUTLINE v0.1.0 音乐分镜工作台';
  index=at(frame);if(props)renderProps();display(true);renderTimeline();if(view==='board')renderBoard();scheduleSave();renderScript()
 }
 function undo(again=false){let from=again?redoStack:undoStack,to=again?undoStack:redoStack;if(!from.length)return;

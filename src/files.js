@@ -2,7 +2,7 @@
 function packProject(revision=null){
  const {frame,zoomSec,offset,rangeIn,rangeOut,snap,spectral,suggest,density,scriptOpen,scriptScroll,view}=viewState();
  const workspace={frame,zoomSec:parkedEditor?.zoomSec??zoomSec,offset:parkedEditor?.offset??offset,rangeIn,rangeOut,snap,spectral,suggest,density,scriptOpen,scriptScroll,view};
- const data={'project.json':fflate.strToU8(JSON.stringify({version:5,editor:'CUTLINE V15.0',revision,project:P,workspace}))};
+ const data={'project.json':fflate.strToU8(JSON.stringify({version:5,editor:'CUTLINE v0.1.0',revision,project:P,workspace}))};
  for(const [k,bytes] of Object.entries(audioForStorage()))data['audio/'+k+'.bin']=bytes;
  for(const [k,v] of Object.entries(usedImages())){
   if(!/^[\w-]+$/.test(k))throw Error('参考图编号无效');

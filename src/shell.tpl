@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUTLINE V15.0 音乐分镜工作台</title>
+<title>CUTLINE v0.1.0 音乐分镜工作台</title>
 <style>/* STYLE */</style></head>
 <body class="noProject">
 <div id="projectBar" aria-label="工程管理">
- <div class="brand" title="CUTLINE V15.0 · 音乐分镜工作台"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true"><path d="M0 29 13 3h8L8 29Z"/><path d="M12 29 25 3h8L20 29Z"/><path fill="#ffda00" d="M24 29 37 3h3v11L33 29Z"/></svg><strong>CUTLINE</strong><span class="appVersion">V15.0</span></div>
+ <div class="brand" title="CUTLINE v0.1.0 · 音乐分镜工作台"><svg viewBox="0 0 40 32" width="40" height="32" aria-hidden="true"><path d="M0 29 13 3h8L8 29Z"/><path d="M12 29 25 3h8L20 29Z"/><path fill="#ffda00" d="M24 29 37 3h3v11L33 29Z"/></svg><strong>CUTLINE</strong><span class="appVersion">v0.1.0</span></div>
  <button class="icon" id="tabLeft" title="向左浏览标签" data-i="ChevronLeft" hidden></button>
  <div id="projectTabs" role="tablist" aria-label="已打开的工程"></div>
  <button class="icon" id="tabRight" title="向右浏览标签" data-i="ChevronRight" hidden></button>

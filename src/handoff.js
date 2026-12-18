@@ -84,8 +84,8 @@
     ];
     if(m.target==='wav')return basic.concat('按顺序播放 audio 中的分镜文件。时间、动作和分组见 shots.csv。').join('\r\n');
     const app=m.target==='ae'?[
-      'After Effects   /   文件 → 脚本 → 运行脚本文件 → CUTLINE_AE_V15.jsx',
-      '打开带 [V15] 的「00 总合成」。每镜一层，最底部只有一条静音备用混音。双击任意镜头进入小合成查看画面和底部 WAV。',
+      'After Effects   /   文件 → 脚本 → 运行脚本文件 → CUTLINE_AE_v0_1_0.jsx',
+      '打开带 [v0.1.0] 的「00 总合成」。每镜一层，最底部只有一条静音备用混音。双击任意镜头进入小合成查看画面和底部 WAV。',
       '「项目」面板的源素材文件夹只是素材清单，无需拖进总合成。请勿再用之前下载的旧脚本。',
       '默认播放各预合成内部的分镜 WAV，总合成底部的 master.wav 静音。改听母带时请先关闭预合成的音频，避免叠音。',
       '转场意图单独记录在 shots.csv 和 manifest.json，合成中不生成转场效果。',
@@ -260,7 +260,7 @@
         const json=JSON.stringify(m);
         const ascii=json.replace(/[^\x20-\x7e]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
         add('manifest.json',JSON.stringify(m,null,2));
-        if(target==='ae')add('CUTLINE_AE_V15.jsx','\uFEFF#target aftereffects\r\n('+importAE.toString()+')('+ascii+');\r\n');
+        if(target==='ae')add('CUTLINE_AE_v0_1_0.jsx','\uFEFF#target aftereffects\r\n('+importAE.toString()+')('+ascii+');\r\n');
         else add('Import_Blender.py',blender);
       }
       check(); progress(.98,'写入镜头表');await pause();check();
@@ -514,7 +514,7 @@
     app.beginUndoGroup('CUTLINE  导入分镜');
     try{
       bucket=folder('CUTLINE  '+clean(P.title));
-      bucket=folder('CUTLINE V15  '+clean(P.title));
+      bucket=folder('CUTLINE v0.1.0  '+clean(P.title));
       boards=folder('01  镜头合成',bucket);
       var assets=folder('02  源素材',bucket);
       segments=folder('分段 WAV 原件',assets);
@@ -527,7 +527,7 @@
         parts.push(board(s));
       }
       // The master is built exclusively from the completed shots and one muted mix.
-      master=app.project.items.addComp('00  总合成 · '+clean(P.title)+'  [V15]',w,h,1,duration(P.frames),fps);
+      master=app.project.items.addComp('00  总合成 · '+clean(P.title)+'  [v0.1.0]',w,h,1,duration(P.frames),fps);
       master.parentFolder=bucket;master.displayStartTime=0;
       master.comment='工程起帧 '+P.origin+'   /   '+P.fps+' fps。双击镜头合成，最底层是该镜的 WAV。';
       var masterTrack=put(master.layers.add(item(P.master,media)),0,P.frames);

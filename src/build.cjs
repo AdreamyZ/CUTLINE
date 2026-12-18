@@ -28,6 +28,6 @@ let modules=['analyze','delivery','handoff','video','editor','timeline','workspa
 head=head.replace('/* INTERFACE FONTS */',()=>fontCSS).replaceAll('HOS,"Microsoft YaHei",sans-serif','HOS,'+family);
 const res=head.replace('<!-- JS -->',()=>[libs,script('const DISTRIBUTION='+JSON.stringify(cfg)),...modules.map(script)].join('\n'));
 if(/data:(?:audio|video)\/|data:image\/(?:jpeg|png);base64,[a-zA-Z0-9+/]{64}|\bEMBED\b/.test(res))throw Error('Unexpected embedded media');
-const output=process.env.CUTLINE_OUTPUT||('../CUTLINE V15.0'+(light?' 轻量版':'')+'.html');
+const output=process.env.CUTLINE_OUTPUT||('../CUTLINE v0.1.0'+(light?' 轻量版':'')+'.html');
 fs.writeFileSync(output,res,{flag:process.env.CUTLINE_OUTPUT?'w':'wx'});
 console.log(output,Buffer.byteLength(res),'bytes');

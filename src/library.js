@@ -207,7 +207,7 @@ function bindRecord(record,doc){
  pickAnchor=Number.isInteger(u.anchor)&&shots()[u.anchor]?u.anchor:null;
  record.title=P.title;record.count=shots().length;record.duration=buffer.duration;record.touched=touchTime();resetCanvasUI();syncProjectCanvas();shots().forEach(migrateShot);updateCover();
  $('#songTitle').textContent=P.title;$('#artist').textContent=P.artist||'';$('#total').textContent=stamp(buffer.duration);
- document.title=P.title+' · CUTLINE V15.0 音乐分镜工作台';
+ document.title=P.title+' · CUTLINE v0.1.0 音乐分镜工作台';
  $('#projectHome').hidden=true;$('#projectHome').replaceChildren();document.body.classList.remove('noProject');
  $('#board').replaceChildren();$('#props').replaceChildren();$('#artBody').replaceChildren();strip.replaceChildren();prevFrameKey=inspectStill=null;overviewCache=null;
  rememberGuidance();restoreScript(u);setView(u.view==='board'?'board':'work',u.review===true);
